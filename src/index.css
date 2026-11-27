@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #122a33;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background-color: #f6ecd9;
+  color: var(--ink);
+  background-image: radial-gradient(rgba(21, 86, 95, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+/* Ruler ticks for the gauge level bars, like a physical water gauge */
+.gauge-ticks {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(18, 42, 51, 0.25) 0,
+    rgba(18, 42, 51, 0.25) 1px,
+    transparent 1px,
+    transparent 10%
+  );
+}
+
+/* Wave edge under the header */
+.wave-edge {
+  display: block;
+  width: 100%;
+  height: 18px;
+}
+
+/* Soft pulse for the live dot */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.live-dot {
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+
+/* Alert banner slide in */
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.alert-in {
+  animation: slideDown 0.35s ease-out;
+}
+
+/* Gentle rise for cards on first paint */
+@keyframes riseIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.rise-in {
+  animation: riseIn 0.45s ease-out both;
+}
+
+/* Custom scrollbar for the report feed */
+.feed-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.feed-scroll::-webkit-scrollbar-thumb {
+  background: rgba(21, 86, 95, 0.3);
+  border-radius: 3px;
+}
+
+/* Focus rings that match the palette */
+:focus-visible {
+  outline: 2px solid #1c6a73;
+  outline-offset: 2px;
+}
